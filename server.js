@@ -1,27 +1,55 @@
 require('dotenv').config();
 
-// Check if required environment variables are available
+// Enhanced environment variable validation
+console.log('🔍 Checking environment variables...');
+
 if (!process.env.DISCORD_TOKEN) {
   console.error('❌ DISCORD_TOKEN environment variable is not set');
   console.error('Please ensure DISCORD_TOKEN is configured in your deployment environment');
   process.exit(1);
 }
 
+// Check for Google Cloud authentication
+const googleAuthPath = process.env.GOOGLE_APPLICATION_CREDENTIALS || './service-account-key.json';
 if (!process.env.GOOGLE_APPLICATION_CREDENTIALS) {
-  console.error('❌ GOOGLE_APPLICATION_CREDENTIALS environment variable is not set');
-  console.error('Please ensure GOOGLE_APPLICATION_CREDENTIALS points to your service account key');
-  process.exit(1);
+  console.log('⚠️ GOOGLE_APPLICATION_CREDENTIALS not set, trying default path: ./service-account-key.json');
+  process.env.GOOGLE_APPLICATION_CREDENTIALS = './service-account-key.json';
 }
 
-if (!process.env.DIALOGFLOW_PROJECT_ID) {
-  console.warn('⚠️ DIALOGFLOW_PROJECT_ID environment variable is not set');
-  console.warn('Dialogflow CX integration will use fallback responses');
+// Validate service account key exists
+try {
+  if (fs.existsSync(googleAuthPath)) {
+    console.log('✅ Service account key file found');
+    const keyContent = fs.readFileSync(googleAuthPath, 'utf8');
+    const keyData = JSON.parse(keyContent);
+    if (keyData.project_id) {
+      console.log(`✅ Service account for project: ${keyData.project_id}`);
+    }
+  } else {
+    console.error('❌ Service account key file not found at:', googleAuthPath);
+    console.error('Please ensure service-account-key.json exists or set GOOGLE_APPLICATION_CREDENTIALS');
+  }
+} catch (error) {
+  console.error('❌ Error reading service account key:', error.message);
+}
+
+// Check project configuration
+const projectId = process.env.GCP_PROJECT_ID || process.env.DIALOGFLOW_PROJECT_ID;
+if (!projectId) {
+  console.warn('⚠️ No Google Cloud project ID set (GCP_PROJECT_ID or DIALOGFLOW_PROJECT_ID)');
+  console.warn('TTS and Dialogflow services may not work properly');
+} else {
+  console.log(`✅ Google Cloud project ID: ${projectId}`);
 }
 
 if (!process.env.DIALOGFLOW_AGENT_ID) {
   console.warn('⚠️ DIALOGFLOW_AGENT_ID environment variable is not set');
   console.warn('Dialogflow CX integration will use fallback responses');
+} else {
+  console.log(`✅ Dialogflow agent ID configured`);
 }
+
+console.log('✅ Environment validation complete\n');
 const { Client, GatewayIntentBits } = require('discord.js');
 const { joinVoiceChannel, createAudioPlayer, createAudioResource, AudioPlayerStatus, VoiceReceiver, VoiceConnectionStatus, entersState } = require('@discordjs/voice');
 const { SpeechClient } = require('@google-cloud/speech');
@@ -142,10 +170,33 @@ app.get('/status', authenticateRequest, (req, res) => {
   });
 });
 
-// Initialize clients
-const speechClient = new SpeechClient();
-const ttsClient = new TextToSpeechClient();
-const dfClient = new SessionsClient();
+// Initialize clients with error handling
+console.log('🔧 Initializing Google Cloud clients...');
+
+let speechClient, ttsClient, dfClient;
+
+try {
+  speechClient = new SpeechClient();
+  console.log('✅ Speech-to-Text client initialized');
+} catch (error) {
+  console.error('❌ Failed to initialize Speech client:', error.message);
+}
+
+try {
+  ttsClient = new TextToSpeechClient();
+  console.log('✅ Text-to-Speech client initialized');
+} catch (error) {
+  console.error('❌ Failed to initialize TTS client:', error.message);
+}
+
+try {
+  dfClient = new SessionsClient();
+  console.log('✅ Dialogflow CX client initialized');
+} catch (error) {
+  console.error('❌ Failed to initialize Dialogflow client:', error.message);
+}
+
+console.log('✅ Google Cloud clients initialization complete\n');
 
 // Discord client setup
 const client = new Client({
@@ -815,6 +866,25 @@ async function synthesizeSpeech(text, useSSML = false) {
       return null;
     }
 
+    // Validate TTS client initialization
+    if (!ttsClient) {
+      console.error('❌ TTS client not initialized');
+      return null;
+    }
+
+    // Check Google Cloud authentication
+    try {
+      const projectId = process.env.GCP_PROJECT_ID || process.env.DIALOGFLOW_PROJECT_ID;
+      if (!projectId) {
+        console.error('❌ No Google Cloud project ID configured');
+        return null;
+      }
+      console.log(`🔊 Using Google Cloud project: ${projectId}`);
+    } catch (authError) {
+      console.error('❌ Google Cloud authentication issue:', authError.message);
+      return null;
+    }
+
     const request = {
       input: useSSML ? { ssml: text } : { text: text },
       voice: {
@@ -831,18 +901,52 @@ async function synthesizeSpeech(text, useSSML = false) {
     };
 
     console.log(`🔊 Synthesizing speech for: "${text.substring(0, 50)}${text.length > 50 ? '...' : ''}"`);
+    console.log(`🔊 Request config:`, JSON.stringify({
+      inputType: useSSML ? 'SSML' : 'TEXT',
+      voiceName: request.voice.name,
+      audioEncoding: request.audioConfig.audioEncoding
+    }, null, 2));
 
     const [response] = await ttsClient.synthesizeSpeech(request);
 
-    if (response.audioContent && response.audioContent.length > 0) {
-      console.log(`🔊 TTS synthesis successful, audio size: ${response.audioContent.length} bytes`);
-      return response.audioContent;
-    } else {
+    if (!response) {
+      console.error('❌ TTS synthesis returned no response');
+      return null;
+    }
+
+    if (!response.audioContent) {
+      console.error('❌ TTS synthesis response missing audioContent field');
+      console.error('❌ Response keys:', Object.keys(response));
+      return null;
+    }
+
+    if (response.audioContent.length === 0) {
       console.error('❌ TTS synthesis returned empty audio content');
       return null;
     }
+
+    console.log(`🔊 TTS synthesis successful, audio size: ${response.audioContent.length} bytes`);
+    
+    // Validate that we have a proper Buffer
+    if (!Buffer.isBuffer(response.audioContent)) {
+      console.log(`🔧 Converting audioContent to Buffer (was ${typeof response.audioContent})`);
+      return Buffer.from(response.audioContent);
+    }
+
+    return response.audioContent;
   } catch (error) {
     console.error('❌ TTS synthesis error:', error);
+    console.error('❌ Error code:', error.code);
+    console.error('❌ Error details:', error.details);
+    console.error('❌ Error stack:', error.stack);
+    
+    // Check for specific authentication errors
+    if (error.code === 7 || error.message.includes('permission')) {
+      console.error('❌ TTS authentication/permission error - check service account and API enablement');
+    } else if (error.code === 16 || error.message.includes('Unauthenticated')) {
+      console.error('❌ TTS unauthenticated error - check GOOGLE_APPLICATION_CREDENTIALS');
+    }
+    
     return null;
   }
 }

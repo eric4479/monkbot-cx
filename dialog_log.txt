@@ -3,3 +3,10 @@
 [2025-09-06T01:14:16.341Z] [VOICE] [TestServer#VoiceChannel] TestUser: Can you help me with meditation?
 [2025-09-06T15:36:18.503Z] [TEXT] [BizTech Community#Community] douglaspc: !join
 [2025-09-06T15:36:18.915Z] [TEXT] [BizTech Community#Community] Link: ✅ Joined voice channel! I am ready to listen and respond.
+[2025-09-06T20:07:55.294Z] [TEXT] [BizTech Community#bot-lounge] douglaspc: !speak hello world
+[2025-09-06T20:07:58.939Z] [TEXT] [BizTech Community#bot-lounge] douglaspc: !join
+[2025-09-06T20:07:59.500Z] [TEXT] [BizTech Community#bot-lounge] Link: ✅ Joined voice channel! I am ready to listen and respond.
+[2025-09-06T20:08:05.031Z] [TEXT] [BizTech Community#bot-lounge] douglaspc: !speak hello world
+[2025-09-06T20:08:16.264Z] [TEXT] [BizTech Community#bot-lounge] douglaspc: !debugvoice
+[2025-09-06T20:08:25.760Z] [TEXT] [BizTech Community#bot-lounge] douglaspc: !voicediag
+[2025-09-06T20:08:29.813Z] [TEXT] [BizTech Community#bot-lounge] douglaspc: !diagvoice
