@@ -1559,18 +1559,29 @@ ${Object.entries(patterns.commonTopics)
       return;
     }
 
+    // Check connection status
+    if (connection.state.status !== VoiceConnectionStatus.Ready) {
+      message.reply(`❌ Voice connection is not ready. Status: ${connection.state.status}`);
+      return;
+    }
+
     // Extract message to speak (default if none provided)
-    const textToSpeak = message.content.substring(6).trim() || 
+    const textToSpeak = message.content.substring(6).trim() ||
       'Hello! This is a voice test. I can hear you and respond with synthesized speech. The voice system is working properly!';
 
     try {
       console.log(`🔊 Testing TTS with: "${textToSpeak}"`);
-      
+      message.reply(`🔊 Generating TTS for: "${textToSpeak}"`);
+
       // Generate TTS audio with SSML enhancement
       const ssmlText = convertToSSML(textToSpeak);
+      console.log(`🔊 SSML text: "${ssmlText}"`);
+
       const audioBuffer = await synthesizeSpeech(ssmlText, true);
-      
-      if (audioBuffer) {
+
+      if (audioBuffer && audioBuffer.length > 0) {
+        console.log(`🔊 TTS synthesis successful, audio size: ${audioBuffer.length} bytes`);
+
         // Create a readable stream from the audio buffer
         const { Readable } = require('stream');
         const audioStream = new Readable({
@@ -1578,38 +1589,51 @@ ${Object.entries(patterns.commonTopics)
         });
         audioStream.push(audioBuffer);
         audioStream.push(null);
-        
-        const audioResource = createAudioResource(audioStream, { 
-          inputType: 'unknown',
-          inlineVolume: true 
+
+        const audioResource = createAudioResource(audioStream, {
+          inputType: 'arbitrary',
+          inlineVolume: true
         });
-        
+
+        // Set volume to 80% to avoid being too loud
         audioResource.volume.setVolume(0.8);
         const audioPlayer = createAudioPlayer();
-        
+
+        console.log(`🔊 Subscribing audio player to connection...`);
         connection.subscribe(audioPlayer);
+
+        console.log(`🔊 Playing audio resource...`);
         audioPlayer.play(audioResource);
-        
+
         audioPlayer.on(AudioPlayerStatus.Playing, () => {
-          console.log(`🔊 Playing test TTS: "${textToSpeak}"`);
+          console.log(`🔊 Started playing TTS response`);
           message.reply('🔊 Playing voice test...');
         });
-        
+
         audioPlayer.on(AudioPlayerStatus.Idle, () => {
           console.log(`✅ Finished playing test TTS`);
         });
-        
-        audioPlayer.on('error', (error) => {
-          console.error('❌ TTS test error:', error);
-          message.reply('❌ Voice test failed: ' + error.message);
+
+        audioPlayer.on(AudioPlayerStatus.Buffering, () => {
+          console.log(`🔊 Buffering TTS audio...`);
         });
-        
+
+        audioPlayer.on('error', (error) => {
+          console.error('❌ Audio player error:', error);
+          console.error('❌ Error code:', error.resource?.playbackDuration);
+          console.error('❌ Error message:', error.message);
+          message.reply(`❌ Voice test failed: ${error.message}`);
+        });
+
+        console.log(`🔊 Playing TTS response: "${textToSpeak}"`);
       } else {
-        message.reply('❌ Failed to generate speech audio');
+        console.error('❌ TTS synthesis returned empty or invalid audio buffer');
+        message.reply('❌ Failed to generate speech audio - TTS returned empty result');
       }
     } catch (error) {
       console.error('❌ Speech test error:', error);
-      message.reply('❌ Speech test failed: ' + error.message);
+      console.error('❌ Error stack:', error.stack);
+      message.reply(`❌ Speech test failed: ${error.message}`);
     }
   }
 
