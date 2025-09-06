@@ -1,0 +1,42 @@
+{
+  "name": "projects/monkbot-cx/locations/global/agents/agent-id/intents/scaffold-learning",
+  "displayName": "Scaffold Learning",
+  "trainingPhrases": [
+    {
+      "parts": [
+        {
+          "text": "what is scaffolding in learning"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "explain scaffolding"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "how to scaffold learning"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "learning scaffolds"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "pedagogical scaffolding"
+        }
+      ]
+    }
+  ],
+  "parameters": []
+}

@@ -1,0 +1,35 @@
+{
+  "name": "projects/monkbot-cx/locations/global/agents/agent-id/flows/ai-teaching",
+  "displayName": "AI Teaching Flow",
+  "description": "Flow for teaching AI concepts using TPACK framework",
+  "transitionRoutes": [
+    {
+      "intent": "projects/monkbot-cx/locations/global/agents/agent-id/intents/teach-ai-tools",
+      "triggerFulfillment": {
+        "messages": [
+          {
+            "text": {
+              "text": [
+                "Let me guide you through the sacred tools of artificial intelligence. AI encompasses machine learning, neural networks, and the art of pattern recognition. Each tool serves a purpose in the grand design of intelligent systems."
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "intent": "projects/monkbot-cx/locations/global/agents/agent-id/intents/explain-ml",
+      "triggerFulfillment": {
+        "messages": [
+          {
+            "text": {
+              "text": [
+                "Machine learning is the heart of AI - algorithms that learn from data, much like a student absorbing knowledge from experience. Through supervised and unsupervised learning, we create systems that can predict, classify, and understand the world around us."
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

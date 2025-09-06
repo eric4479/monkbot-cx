@@ -1,0 +1,42 @@
+{
+  "name": "projects/monkbot-cx/locations/global/agents/agent-id/intents/teach-ai-tools",
+  "displayName": "Teach AI Tools",
+  "trainingPhrases": [
+    {
+      "parts": [
+        {
+          "text": "teach me about AI tools"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "what are AI tools"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "explain AI tools"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "AI tools and technologies"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "machine learning tools"
+        }
+      ]
+    }
+  ],
+  "parameters": []
+}

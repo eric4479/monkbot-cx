@@ -1,0 +1,37 @@
+{
+  "name": "projects/monkbot-cx/locations/global/agents/agent-id/flows/tpack-intro",
+  "displayName": "TPACK Introduction Flow",
+  "description": "Introduces the TPACK framework for learning technology and AI",
+  "transitionRoutes": [
+    {
+      "intent": "projects/monkbot-cx/locations/global/agents/agent-id/intents/tpack-explain",
+      "triggerFulfillment": {
+        "messages": [
+          {
+            "text": {
+              "text": [
+                "Welcome to the path of TPACK wisdom. TPACK integrates three forms of knowledge: Technological, Pedagogical, and Content. Together, they form the foundation for effective technology-enhanced learning."
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "eventHandlers": [
+    {
+      "event": "sys.no-match-default",
+      "triggerFulfillment": {
+        "messages": [
+          {
+            "text": {
+              "text": [
+                "I sense confusion in your query. Let us return to the basics of TPACK learning."
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

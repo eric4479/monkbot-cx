@@ -1,0 +1,5 @@
+[2025-09-06T01:14:16.340Z] [TEXT] [TestServer#general] TestUser: Hello Link!
+[2025-09-06T01:14:16.341Z] [TEXT] [TestServer#general] Link: Hello! I'm Link, your AI mindfulness companion.
+[2025-09-06T01:14:16.341Z] [VOICE] [TestServer#VoiceChannel] TestUser: Can you help me with meditation?
+[2025-09-06T15:36:18.503Z] [TEXT] [BizTech Community#Community] douglaspc: !join
+[2025-09-06T15:36:18.915Z] [TEXT] [BizTech Community#Community] Link: ✅ Joined voice channel! I am ready to listen and respond.

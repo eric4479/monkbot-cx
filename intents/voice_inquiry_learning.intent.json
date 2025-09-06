@@ -1,0 +1,56 @@
+{
+  "name": "projects/chapterbots/locations/global/agents/7c095b66-724d-4a3e-82a2-23006b3ede4e/intents/voice-inquiry-learning",
+  "displayName": "Voice Inquiry Learning",
+  "trainingPhrases": [
+    {
+      "parts": [
+        {
+          "text": "what is inquiry based learning"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "how to use inquiry in teaching"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "inquiry learning methods"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "questioning strategies for students"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "how to ask better questions"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "critical thinking in education"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "student-centered learning approaches"
+        }
+      ]
+    }
+  ],
+  "parameters": []
+}

@@ -1,0 +1,35 @@
+{
+  "name": "projects/monkbot-cx/locations/global/agents/agent-id/intents/tpack-explain",
+  "displayName": "TPACK Explain",
+  "trainingPhrases": [
+    {
+      "parts": [
+        {
+          "text": "what is TPACK"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "explain TPACK"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "tell me about TPACK"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "TPACK framework"
+        }
+      ]
+    }
+  ],
+  "parameters": []
+}

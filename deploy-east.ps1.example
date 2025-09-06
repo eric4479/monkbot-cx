@@ -1,0 +1,21 @@
+# PowerShell Deployment script template for US-East1 region
+# Copy this file to deploy-east.ps1 and replace with your actual values
+
+Write-Host "Deploying MonkBot CX to US-East1..." -ForegroundColor Green
+
+# Set your project ID
+$PROJECT_ID = "your_project_id_here"
+
+# Deploy to Cloud Run
+gcloud run deploy monkbot-cx `
+  --source . `
+  --region us-east1 `
+  --platform managed `
+  --allow-unauthenticated `
+  --memory 1Gi `
+  --timeout 600 `
+  --set-env-vars "DISCORD_TOKEN=$env:DISCORD_TOKEN,GCP_PROJECT_ID=$PROJECT_ID,DIALOGFLOW_PROJECT_ID=$PROJECT_ID,DIALOGFLOW_AGENT_ID=$env:DIALOGFLOW_AGENT_ID,DIALOGFLOW_LOCATION=us-central1,GOOGLE_APPLICATION_CREDENTIALS=/app/service-account-key.json,NODE_ENV=production" `
+  --no-use-http2
+
+Write-Host "Deployment complete!" -ForegroundColor Green
+Write-Host "Service URL: https://monkbot-cx-$(gcloud config get-value project).us-east1.run.app" -ForegroundColor Cyan

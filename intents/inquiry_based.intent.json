@@ -1,0 +1,42 @@
+{
+  "name": "projects/monkbot-cx/locations/global/agents/agent-id/intents/inquiry-based",
+  "displayName": "Inquiry Based Learning",
+  "trainingPhrases": [
+    {
+      "parts": [
+        {
+          "text": "what is inquiry based learning"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "explain inquiry learning"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "how does inquiry based work"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "inquiry based pedagogy"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "discovery learning"
+        }
+      ]
+    }
+  ],
+  "parameters": []
+}

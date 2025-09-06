@@ -1,0 +1,79 @@
+{
+  "name": "projects/chapterbots/locations/global/agents/7c095b66-724d-4a3e-82a2-23006b3ede4e/flows/voice-learning",
+  "displayName": "Voice Learning Flow",
+  "description": "Voice-optimized flow for TPACK and AI learning conversations",
+  "transitionRoutes": [
+    {
+      "intent": "projects/chapterbots/locations/global/agents/7c095b66-724d-4a3e-82a2-23006b3ede4e/intents/voice-tpack-explain",
+      "triggerFulfillment": {
+        "messages": [
+          {
+            "text": {
+              "text": [
+                "<speak>Welcome to the journey of <emphasis level=\"moderate\">TPACK</emphasis> wisdom. <break time=\"1s\"/> TPACK stands for <emphasis level=\"strong\">Technological, Pedagogical, and Content Knowledge</emphasis>. <break time=\"2s\"/> Think of it as three interconnected circles. <break time=\"1s\"/> When they overlap, that's where the magic of effective technology-enhanced learning happens. <break time=\"1s\"/> Would you like me to explain each component in detail?</speak>"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "intent": "projects/chapterbots/locations/global/agents/7c095b66-724d-4a3e-82a2-23006b3ede4e/intents/voice-ai-teaching",
+      "triggerFulfillment": {
+        "messages": [
+          {
+            "text": {
+              "text": [
+                "<speak>Teaching with <emphasis level=\"moderate\">AI</emphasis> is like having a wise companion on your learning journey. <break time=\"1s\"/> AI can personalize learning, provide instant feedback, and create engaging experiences. <break time=\"2s\"/> But remember, <emphasis level=\"strong\">AI is a tool, not a replacement</emphasis> for thoughtful pedagogy. <break time=\"1s\"/> The human touch, creativity, and emotional intelligence remain irreplaceable. <break time=\"1s\"/> What specific AI tool or technique would you like to explore?</speak>"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "intent": "projects/chapterbots/locations/global/agents/7c095b66-724d-4a3e-82a2-23006b3ede4e/intents/voice-inquiry-learning",
+      "triggerFulfillment": {
+        "messages": [
+          {
+            "text": {
+              "text": [
+                "<speak>Inquiry-based learning is the art of <emphasis level=\"moderate\">asking the right questions</emphasis>. <break time=\"1s\"/> Instead of simply providing answers, we guide learners to discover knowledge themselves. <break time=\"2s\"/> This approach develops <emphasis level=\"strong\">critical thinking, curiosity, and deep understanding</emphasis>. <break time=\"1s\"/> The teacher becomes a facilitator, creating an environment where questions flourish and exploration is encouraged. <break time=\"1s\"/> What question is driving your learning today?</speak>"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "eventHandlers": [
+    {
+      "event": "sys.no-match-default",
+      "triggerFulfillment": {
+        "messages": [
+          {
+            "text": {
+              "text": [
+                "<speak>I sense some uncertainty in your question. <break time=\"1s\"/> Let's pause for a moment and reflect. <break time=\"2s\"/> Sometimes the most profound learning happens when we embrace the unknown. <break time=\"1s\"/> Could you rephrase your question, or would you like me to suggest some areas we could explore together?</speak>"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "sys.no-input-default",
+      "triggerFulfillment": {
+        "messages": [
+          {
+            "text": {
+              "text": [
+                "<speak>I'm here, listening mindfully to your thoughts. <break time=\"2s\"/> Take your time. <break time=\"1s\"/> Good learning often begins with thoughtful silence. <break time=\"1s\"/> When you're ready, share what's on your mind about technology, teaching, or learning.</speak>"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

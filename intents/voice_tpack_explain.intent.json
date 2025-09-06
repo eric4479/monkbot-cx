@@ -1,0 +1,56 @@
+{
+  "name": "projects/chapterbots/locations/global/agents/7c095b66-724d-4a3e-82a2-23006b3ede4e/intents/voice-tpack-explain",
+  "displayName": "Voice TPACK Explain",
+  "trainingPhrases": [
+    {
+      "parts": [
+        {
+          "text": "what is TPACK"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "explain TPACK to me"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "tell me about the TPACK framework"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "how does TPACK work"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "what are the three types of knowledge in TPACK"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "TPACK framework for teaching"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "technological pedagogical content knowledge"
+        }
+      ]
+    }
+  ],
+  "parameters": []
+}

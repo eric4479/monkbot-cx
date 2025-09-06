@@ -1,0 +1,35 @@
+{
+  "name": "projects/monkbot-cx/locations/global/agents/agent-id/flows/pedagogy-flow",
+  "displayName": "Pedagogy Flow",
+  "description": "Flow for pedagogical approaches in TPACK learning",
+  "transitionRoutes": [
+    {
+      "intent": "projects/monkbot-cx/locations/global/agents/agent-id/intents/scaffold-learning",
+      "triggerFulfillment": {
+        "messages": [
+          {
+            "text": {
+              "text": [
+                "We begin with curiosity, then build with clarity. Scaffolding is the art of supporting learners as they construct their own understanding. From guided practice to independent mastery, each step is carefully designed."
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "intent": "projects/monkbot-cx/locations/global/agents/agent-id/intents/inquiry-based",
+      "triggerFulfillment": {
+        "messages": [
+          {
+            "text": {
+              "text": [
+                "Inquiry-based learning invites questions that lead to discovery. Through problem-solving and exploration, learners develop deeper understanding and critical thinking skills."
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

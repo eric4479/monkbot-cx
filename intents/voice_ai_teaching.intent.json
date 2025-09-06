@@ -1,0 +1,56 @@
+{
+  "name": "projects/chapterbots/locations/global/agents/7c095b66-724d-4a3e-82a2-23006b3ede4e/intents/voice-ai-teaching",
+  "displayName": "Voice AI Teaching",
+  "trainingPhrases": [
+    {
+      "parts": [
+        {
+          "text": "how can AI help with teaching"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "using artificial intelligence in education"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "AI tools for teachers"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "how to teach with AI"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "artificial intelligence in the classroom"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "what are some AI teaching strategies"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "machine learning for education"
+        }
+      ]
+    }
+  ],
+  "parameters": []
+}

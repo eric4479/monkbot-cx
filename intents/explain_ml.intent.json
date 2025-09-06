@@ -1,0 +1,42 @@
+{
+  "name": "projects/monkbot-cx/locations/global/agents/agent-id/intents/explain-ml",
+  "displayName": "Explain Machine Learning",
+  "trainingPhrases": [
+    {
+      "parts": [
+        {
+          "text": "what is machine learning"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "explain machine learning"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "how does ML work"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "machine learning basics"
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "ML algorithms"
+        }
+      ]
+    }
+  ],
+  "parameters": []
+}
