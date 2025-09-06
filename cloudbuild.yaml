@@ -5,23 +5,23 @@ steps:
     args:
       - 'build'
       - '-t'
-      - 'gcr.io/$PROJECT_ID/monkbot-cx:$SHORT_SHA'
+      - 'us-east1-docker.pkg.dev/chapterbots/monkbot-cx/monkbot-cx:$SHORT_SHA'
       - '-t'
-      - 'gcr.io/$PROJECT_ID/monkbot-cx:latest'
+      - 'us-east1-docker.pkg.dev/chapterbots/monkbot-cx/monkbot-cx:latest'
       - '--cache-from'
-      - 'gcr.io/$PROJECT_ID/monkbot-cx:latest'
+      - 'us-east1-docker.pkg.dev/chapterbots/monkbot-cx/monkbot-cx:latest'
       - '.'
 
   # Push the Docker images
   - name: 'gcr.io/cloud-builders/docker'
     args:
       - 'push'
-      - 'gcr.io/$PROJECT_ID/monkbot-cx:$SHORT_SHA'
+      - 'us-east1-docker.pkg.dev/chapterbots/monkbot-cx/monkbot-cx:$SHORT_SHA'
 
   - name: 'gcr.io/cloud-builders/docker'
     args:
       - 'push'
-      - 'gcr.io/$PROJECT_ID/monkbot-cx:latest'
+      - 'us-east1-docker.pkg.dev/chapterbots/monkbot-cx/monkbot-cx:latest'
 
   # Deploy to Cloud Run in us-east1
   - name: 'gcr.io/cloud-builders/gcloud'
@@ -29,7 +29,7 @@ steps:
       - 'run'
       - 'deploy'
       - 'monkbot-cx'
-      - '--image=gcr.io/$PROJECT_ID/monkbot-cx:$SHORT_SHA'
+      - '--image=us-east1-docker.pkg.dev/chapterbots/monkbot-cx/monkbot-cx:$SHORT_SHA'
       - '--region=us-east1'
       - '--platform=managed'
       - '--allow-unauthenticated'
@@ -48,8 +48,8 @@ substitutions:
   _SERVICE_ACCOUNT_EMAIL: 'monkbot-service@chapterbots.iam.gserviceaccount.com'
 
 images:
-  - 'gcr.io/$PROJECT_ID/monkbot-cx:$SHORT_SHA'
-  - 'gcr.io/$PROJECT_ID/monkbot-cx:latest'
+  - 'us-east1-docker.pkg.dev/chapterbots/monkbot-cx/monkbot-cx:$SHORT_SHA'
+  - 'us-east1-docker.pkg.dev/chapterbots/monkbot-cx/monkbot-cx:latest'
 
 options:
   logging: CLOUD_LOGGING_ONLY

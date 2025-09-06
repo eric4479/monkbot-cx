@@ -1,4 +1,5 @@
 require('dotenv').config();
+const fs = require('fs');
 
 // Enhanced environment variable validation
 console.log('🔍 Checking environment variables...');
@@ -49,14 +50,12 @@ if (!process.env.DIALOGFLOW_AGENT_ID) {
   console.log(`✅ Dialogflow agent ID configured`);
 }
 
-console.log('✅ Environment validation complete\n');
 const { Client, GatewayIntentBits } = require('discord.js');
 const { joinVoiceChannel, createAudioPlayer, createAudioResource, AudioPlayerStatus, VoiceReceiver, VoiceConnectionStatus, entersState } = require('@discordjs/voice');
 const { SpeechClient } = require('@google-cloud/speech');
 const { TextToSpeechClient } = require('@google-cloud/text-to-speech');
 const { SessionsClient } = require('@google-cloud/dialogflow-cx');
 const express = require('express');
-const fs = require('fs');
 const path = require('path');
 
 // Audio dependencies for Discord voice
@@ -84,7 +83,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Set up Google Cloud authentication using service account key
-process.env.GOOGLE_APPLICATION_CREDENTIALS = './service-account-key.json';
+process.env.GOOGLE_APPLICATION_CREDENTIALS = '/app/service-account-key.json';
 
 // Middleware
 app.use(express.json());
