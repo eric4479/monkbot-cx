@@ -16,20 +16,22 @@ service-account.json
 service-account-key.json
 *.p12
 *.pem
+
+# JSON files (but allow specific ones)
 *.json
 !package.json
 !package-lock.json
 !flows/*.json
 !intents/*.json
 
-# Deployment scripts with embedded secrets
-deploy-*.sh
-deploy-*.ps1
-cloudbuild.yaml
+# Deployment scripts with embedded secrets (keep examples)
+deploy-east.sh
+deploy-east.ps1
 
 # Logs
 logs
 *.log
+dialog_log.txt
 
 # Runtime data
 pids
@@ -57,9 +59,6 @@ jspm_packages/
 
 # Yarn Integrity file
 .yarn-integrity
-
-# dotenv environment variables file
-.env
 
 # IDE files
 .vscode/
